@@ -14,7 +14,7 @@ It is the tool that **owns every video provider credential** on this fleet.
 | Remote | `github.com/jimmershere/clemtock` — **public** |
 | Lives on | pop-os (source of truth); mirrored to quasimodo by `portrender/local81/portrender-deploy.yml` |
 | Entry point | `cd backend && python3 -m clemtock …` |
-| Tests | `python3 -m unittest discover -s tests -t .` (26, no network) |
+| Tests | `python3 -m unittest discover -s tests -t .` (32, no network) |
 | Providers | `backend/clemtock/providers/` — one file per external service |
 
 ## ⚠️ Money hazards — read before touching a provider

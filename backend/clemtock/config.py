@@ -67,7 +67,7 @@ class Config:
     # script_provider: "auto" (openrouter if keyed, else ollama) | "ollama" | "openrouter"
     script_provider: str = "auto"
     ollama_host: str = "http://127.0.0.1:11434"
-    ollama_model: str = "qwen3:8b"
+    ollama_model: str = ""          # "" = the fleet's resident model; see ollama_script.py
 
     # stills
     openai_key: str = ""            # OpenAI Images API (gpt-image-2 by default)
@@ -95,7 +95,7 @@ class Config:
             script_model=e("CLEMTOCK_SCRIPT_MODEL", "anthropic/claude-sonnet-4.5"),
             script_provider=e("CLEMTOCK_SCRIPT_PROVIDER", "auto"),
             ollama_host=e("OLLAMA_HOST", "http://127.0.0.1:11434"),
-            ollama_model=e("CLEMTOCK_OLLAMA_MODEL", "qwen3:8b"),
+            ollama_model=e("CLEMTOCK_OLLAMA_MODEL", ""),
             openai_key=e("OPENAI_API_KEY", ""),
             openai_image_model=e("CLEMTOCK_IMAGE_MODEL", e("PORTRENDER_MODEL", "gpt-image-2")),
             image_model=e("OPENROUTER_IMAGE_MODEL", "black-forest-labs/flux-schnell"),

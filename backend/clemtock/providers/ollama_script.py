@@ -4,10 +4,15 @@ Same contract and same system prompt as the OpenRouter provider — only the tra
 differs — so an ad script is identical in shape whichever brain wrote it. Importing
 `_SYSTEM` rather than copying it means the schema rules cannot drift between the two.
 
-Why this exists: neither fleet host has a discrete GPU, but ad copy is short and a 4-9B
-model at Q4 runs fine on pop-os CPU (~10-15 tok/s). That removes the OpenRouter key from
-the critical path and costs nothing per script. See
-/app/portrender/docs/local-ai-options.md.
+Why this exists: neither fleet host has a discrete GPU, but ad copy is short and the
+fleet's local model runs on pop-os CPU (~12 tok/s for the 3B-active MoE resident there
+in 2026-12). That removes the OpenRouter key from the critical path and costs nothing per
+script. See /app/portrender/docs/local-ai-options.md.
+
+Which model: whichever one the host keeps resident, never a tag of our own. Ollama there
+holds ONE model in memory, so naming another evicts it and the next caller waits ~40 s
+for a reload. Until 2026-12-06 this file defaulted to qwen3:8b and did exactly that on
+every script.
 
 Quality caveat, stated plainly: a local 4-9B model writes weaker copy than Claude. For
 work a human will actually ship, prefer a Claude Code skill (fleet rule 1 — the thinking
@@ -20,14 +25,25 @@ from __future__ import annotations
 
 import json
 import os
+import tomllib
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 from .base import ProviderUnavailable, ScriptProvider
 from .openrouter import _SYSTEM, _parse_script
 
 DEFAULT_HOST = "http://127.0.0.1:11434"
-DEFAULT_MODEL = "qwen3:8b"
+FLEET_CONFIG = Path.home() / ".fleet" / "config.toml"
+
+
+def resident_model(config: Path = FLEET_CONFIG) -> str:
+    """The fleet's local model for this host ([engines.local] model), or "" if none."""
+    try:
+        data = tomllib.loads(config.read_text(encoding="utf-8"))
+    except (OSError, ValueError):          # missing, unreadable, or not TOML
+        return ""
+    return str(data.get("engines", {}).get("local", {}).get("model") or "")
 
 
 class OllamaScriptProvider(ScriptProvider):
@@ -38,7 +54,9 @@ class OllamaScriptProvider(ScriptProvider):
         self.host = (host or os.environ.get("OLLAMA_HOST") or DEFAULT_HOST).rstrip("/")
         if not self.host.startswith("http"):          # OLLAMA_HOST is often "host:port"
             self.host = "http://" + self.host
-        self.model = model or os.environ.get("CLEMTOCK_OLLAMA_MODEL") or DEFAULT_MODEL
+        # Caller, then CLEMTOCK_OLLAMA_MODEL (an override: it evicts the resident model),
+        # then the fleet's. Empty means "not configured here": unavailable, not a guess.
+        self.model = model or os.environ.get("CLEMTOCK_OLLAMA_MODEL") or resident_model()
         # CPU inference is slow: a 15s ad script is ~1-2k tokens, so allow minutes.
         self.timeout = int(os.environ.get("CLEMTOCK_OLLAMA_TIMEOUT", timeout))
         self.num_predict = num_predict
@@ -47,6 +65,8 @@ class OllamaScriptProvider(ScriptProvider):
     # ---------- health ----------
     def available(self) -> bool:
         """True when the daemon answers and the configured model is pulled."""
+        if not self.model:
+            return False
         try:
             return self.model in self.installed_models()
         except ProviderUnavailable:
@@ -66,6 +86,10 @@ class OllamaScriptProvider(ScriptProvider):
 
     # ---------- generation ----------
     def generate(self, brief: str, assets: dict, duration: float) -> dict:
+        if not self.model:
+            raise ProviderUnavailable(
+                "no local model configured: set CLEMTOCK_OLLAMA_MODEL, or [engines.local] "
+                f"model in {FLEET_CONFIG}")
         installed = self.installed_models()
         if self.model not in installed:
             raise ProviderUnavailable(

@@ -80,8 +80,9 @@ def _pick_script_provider(cfg: Config):
     if local.available():
         return local
     raise ProviderUnavailable(
-        "no script brain: OPENROUTER_API_KEY is unset and ollama has no "
-        f"{cfg.ollama_model!r} at {local.host} (pull it with `ollama pull {cfg.ollama_model}`)")
+        "no script brain: OPENROUTER_API_KEY is unset and local ollama is not usable "
+        f"(model {local.model or 'not configured'!r} at {local.host}; see `ollama list`, "
+        "CLEMTOCK_OLLAMA_MODEL, or [engines.local] in ~/.fleet/config.toml)")
 
 
 def cmd_script(args: argparse.Namespace) -> int:

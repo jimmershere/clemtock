@@ -559,6 +559,17 @@ Verified live on pop-os: ollama v0.34.3 + `qwen3:8b` generating a full 15s ad
 script in ~60-85s with no API key and no cost. `think: False` is essential —
 without it qwen3 spends its whole budget reasoning and never finishes on CPU.
 
+**Re-measured 2026-12-06: no model tag of its own.** The provider now uses the host's
+resident model: `CLEMTOCK_OLLAMA_MODEL` if set, else `[engines.local] model` from
+`~/.fleet/config.toml`. Ollama on pop-os holds one model in memory, so the old
+`qwen3:8b` default evicted the resident model on every script, and the next
+caller waited ~40 s to reload it. On ollama v0.40.16 with `qwen3:30b-a3b` (16k
+window, same JSON mode and `think: False`): a full 15s ad script in **65 s
+including a cold load**, valid JSON, no reasoning in the output, and the
+resident model unchanged afterwards. Copy caveat from that run: the model added
+claims that were not in the brief ("no antibiotics, no hormones"). Local copy
+still gets a human read before it ships.
+
 Not built yet: Chatterbox TTS provider, Rhubarb integration, the compositor, the
 job queue. **No longer blocked** — `python3.12-venv` and `imagemagick` are
 installed and `ensurepip` works, so a venv for Chatterbox can be built. The next
