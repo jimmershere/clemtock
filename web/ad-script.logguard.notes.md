@@ -1,12 +1,12 @@
 # Log Guard launch ad — brief
 
 `web/ad-script.logguard.json` is a data-driven clemtock ad-script (schema:
-`schema/ad-script.schema.json`, validated) for launching **Local-81 Log Guard**.
+`schema/ad-script.schema.json`, validated) for launching **ShiftMule Log Guard**.
 
 - **Format:** vertical 9:16, 1080×1920, 30fps, ~20s.
 - **Mascot:** `portwr-clem` → `assets/mascots/portwr-clem.png`.
 - **Arc:** hook → Agentjacking threat (terminal scene shows an injected log line
-  being BLOCKED by `local81 scan`) → "Clem stands watch" mascot beat → the two
+  being BLOCKED by `shiftmule scan`) → "Clem stands watch" mascot beat → the two
   controls (Merkle integrity + sanitization) → CTA to the repo.
 - **No `source:gen` assets** — it deliberately uses only the uploaded mascot and
   text templates, so it can render without any AI image/video spend.

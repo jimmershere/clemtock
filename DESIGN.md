@@ -5,11 +5,11 @@
 any missing visuals/footage with AI, animates everything into a vertical (9:16) spot,
 and exports an MP4 — optionally publishing it.
 
-It is the generalized form of the hand-authored `clanimator` "Local 81 Promo": that promo
+It is the generalized form of the hand-authored `clanimator` "ShiftMule Promo": that promo
 was a single timeline of hard-coded scenes; clemtock turns the **scene list, copy, asset
 references, and motion into data** (`ad-script.json`) that a reusable renderer interprets.
 
-## Principles (inherited from Local-81)
+## Principles (inherited from ShiftMule)
 
 - **Honesty over magic.** The output labels what is AI-generated vs. user-supplied vs.
   motion-graphics. Stubs and unimplemented providers are labeled, never faked.
@@ -125,7 +125,7 @@ category, **roles**, tags, dims) + HeyGen **models**. Roles: `hero`=mascot/focal
 ## Deployment (quasimodo)
 
 clemtock runs on **quasimodo** (192.168.0.20, user `jimbro`, `/app/clemtock`). pop-os is the
-git checkout and pushes with `local81 deploy --scope clemtock` (`.local81/config.ini`: rsync
+git checkout and pushes with `shiftmule deploy --scope clemtock` (`.shiftmule/config.ini`: rsync
 `--delete`, excludes `out/`, `uploads/`, `.vault/`, `node_modules/`, `.env`, `__pycache__/`).
 First run on the host: `bash scripts/quasimodo-setup.sh` (apt: ffmpeg, chromium,
 python3-cryptography, nodejs/npm; `npm install`; probe). Headless render uses whichever
@@ -180,18 +180,18 @@ The library **auto-discovers** any new/dropped-in file (`clemtock.library.rebuil
 its folder), and the server **rescans every 15 minutes**, **before every plan/execute** (`/api/build`,
 `/api/run`), and on demand via the **rescan** button (`POST /api/rescan`).
 
-## Deploy via local81
+## Deploy via shiftmule
 
-clemtock ships through **local81** (the deploy control-plane it lives alongside):
-`.local81/config.ini` defines a `clemtock` scope (source `.` → `quasimodo:/app/clemtock`,
-rsync with excludes) and `.local81/hooks/post-deploy.sh` restarts the control server + smoke-checks it.
+clemtock ships through **shiftmule** (the deploy control-plane it lives alongside):
+`.shiftmule/config.ini` defines a `clemtock` scope (source `.` → `quasimodo:/app/clemtock`,
+rsync with excludes) and `.shiftmule/hooks/post-deploy.sh` restarts the control server + smoke-checks it.
 
 ```bash
-local81 plan --scope clemtock
-local81 deploy --latest --scope clemtock --allow-drift   # --check for dry-run
+shiftmule plan --scope clemtock
+shiftmule deploy --latest --scope clemtock --allow-drift   # --check for dry-run
 ```
 
-> Note: local81 sync + hooks run cleanly (verified, with a run record). The post-deploy hook's
+> Note: shiftmule sync + hooks run cleanly (verified, with a run record). The post-deploy hook's
 > *server restart* over nested ssh is unreliable on this host (systemd-logind detach quirk); a
 > direct `nohup setsid … & disown` persists. For production, run the control server as a
 > systemd **user** service (linger is already enabled) rather than via the hook.

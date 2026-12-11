@@ -30,7 +30,7 @@ PLATFORM_SPECS = {
 DEFAULT_PLATFORM = "tiktok"
 
 _FALLBACK_PRESETS = {
-    "local81-oss": ["#local81", "#opensource", "#oss", "#ai", "#portright"],
+    "shiftmule-oss": ["#shiftmule", "#opensource", "#oss", "#ai", "#portright"],
     "oss-devtools": ["#opensource", "#oss", "#devtools", "#ai", "#coding"],
     "devops-homelab": ["#devops", "#sysadmin", "#homelab", "#selfhosted", "#linux"],
 }
