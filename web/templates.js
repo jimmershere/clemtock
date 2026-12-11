@@ -6,7 +6,7 @@
  *   scene = the ad-script scene object (start, end, copy, assets, motion, params)
  *   ctx   = { C (palette), F (fonts), assets (id->descriptor), canvas, helpers... }
  *
- * This is the data-driven generalization of the hand-authored Local 81 promo scenes.
+ * This is the data-driven generalization of the hand-authored ShiftMule promo scenes.
  * Registry is exposed as window.CLEMTOCK_TEMPLATES and resolved by scene.template.
  */
 (function () {

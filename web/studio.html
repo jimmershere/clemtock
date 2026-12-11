@@ -83,7 +83,7 @@
     </div>
 
     <label class="fl">3 · Brief</label>
-    <textarea id="prompt" placeholder="e.g. Bold social ad for Local 81 — gritty union-shop energy, end on the GitHub CTA"></textarea>
+    <textarea id="prompt" placeholder="e.g. Bold social ad for ShiftMule — steady, no-nonsense energy, end on the GitHub CTA"></textarea>
     <div style="display:flex;gap:12px">
       <div style="flex:1"><label class="fl">Duration (s)</label><input id="duration" type="number" value="12"></div>
       <div style="flex:1"><label class="fl">Output name</label><input id="name" placeholder="my-ad"></div>
@@ -178,7 +178,7 @@ async function loadCaptions(){
     const presets = Object.keys(d.presets||{});
     $('#cappreset').innerHTML = '<option value="">— no hashtags —</option>' +
       presets.map(k=>`<option value="${k}">${k}</option>`).join('');
-    if((d.presets||{})['local81-oss']) $('#cappreset').value='local81-oss';
+    if((d.presets||{})['shiftmule-oss']) $('#cappreset').value='shiftmule-oss';
   }catch(e){}
 }
 async function loadMusic(){

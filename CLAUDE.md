@@ -12,7 +12,7 @@ It is the tool that **owns every video provider credential** on this fleet.
 | Path | |
 |---|---|
 | Remote | `github.com/jimmershere/clemtock` — **public** |
-| Lives on | pop-os (source of truth); mirrored to quasimodo by `portrender/local81/portrender-deploy.yml` |
+| Lives on | pop-os (source of truth); mirrored to quasimodo by `portrender/shiftmule/portrender-deploy.yml` |
 | Entry point | `cd backend && python3 -m clemtock …` |
 | Tests | `python3 -m unittest discover -s tests -t .` (32, no network) |
 | Providers | `backend/clemtock/providers/` — one file per external service |
@@ -63,7 +63,7 @@ The API does not report the cap. Any "N/3" you see in older notes was an assumed
 denominator written in the shape of a measurement, not something HeyGen returned.
 
 Gate conventions across the fleet, all opt-in and all dry/safe by default:
-`local81 --apply`, tee-empire `--live`, clemtock cinematic `confirm=True`.
+`shiftmule --apply`, tee-empire `--live`, clemtock cinematic `confirm=True`.
 
 ## Rules
 

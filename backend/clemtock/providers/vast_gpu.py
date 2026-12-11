@@ -4,7 +4,7 @@ Neither fleet host has a discrete GPU (verified 2026-09-23), and the open video 
 floor out at 8 GB VRAM. So the heavy half of the pipeline lives on a rented box and the
 fleet keeps the orchestration. See /app/portrender/docs/local-ai-options.md.
 
-RENTING SPENDS REAL MONEY. This module follows the house gate convention — local81 is
+RENTING SPENDS REAL MONEY. This module follows the house gate convention — shiftmule is
 dry-run unless --apply, tee-empire is dry_run=not args.live — so every billable call here
 takes `live: bool = False` and does nothing but describe itself until told otherwise.
 Two further guards, because an idle GPU bills exactly like a busy one:

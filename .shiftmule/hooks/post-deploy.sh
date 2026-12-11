@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Post-deploy: restart the clemtock studio server on quasimodo and smoke-check it.
-# A non-zero exit here is logged as a warning by Local-81 (does not fail the deploy).
+# A non-zero exit here is logged as a warning by ShiftMule (does not fail the deploy).
 set -uo pipefail
-echo "[clemtock post-deploy] run=${LOCAL81_RUN_ID:-?} rc=${LOCAL81_DEPLOY_RC:-?}"
+echo "[clemtock post-deploy] run=${SHIFTMULE_RUN_ID:-?} rc=${SHIFTMULE_DEPLOY_RC:-?}"
 ssh -o BatchMode=yes -o ConnectTimeout=8 "${CLEMTOCK_HOST_ALIAS:-quasimodo}" 'bash -s' <<'REMOTE'
 cd /app/clemtock || exit 1
 if systemctl --user is-enabled clemtock.service >/dev/null 2>&1; then
