@@ -22,10 +22,13 @@ _DIR_ROLE = {"characters": ["character"], "mascots": ["hero", "character"],
 
 # curated: filename -> (category, roles, name, tags)
 MAP = {
-    "local81-portw.png": ("logos", ["logo"], "Local 81 Emblem", ["local81", "brand", "badge"]),
+    "shiftmule-wordmark.png": ("logos", ["logo"], "ShiftMule Wordmark", ["shiftmule", "brand"]),
+    "shiftmule-tagline.png":  ("logos", ["logo"], "ShiftMule Tagline", ["shiftmule", "brand", "tagline"]),
+    "shiftmule-slogan.png":   ("logos", ["logo"], "ShiftMule Slogan", ["shiftmule", "brand", "slogan"]),
+    "shiftmule-grady.png":    ("mascots", ["hero", "character"], "Grady — ShiftMule", ["shiftmule", "grady", "mule"]),
     "portwr-out.png":    ("logos", ["logo"], "Portwright Wordmark", ["portwright", "brand"]),
     "mh-bw-logo.png":    ("logos", ["logo"], "Madd Hatchery Logo", ["madd-hatchery", "brand"]),
-    "l81-clem.png":      ("mascots", ["hero", "character"], "Clem — Local 81", ["clem", "local81", "robot"]),
+    "clem-hardhat.png":  ("mascots", ["hero", "character"], "Clem — Hard Hat", ["clem", "robot"]),
     "portwr-clem.png":   ("mascots", ["hero", "character"], "Clem — Portwright Beach", ["clem", "portwright"]),
     "fun-faith.png":     ("characters", ["character"], "Faith", ["persona", "woman"]),
     "hot-tpk.png":       ("characters", ["character"], "Trish — TPK", ["persona", "tpk"]),

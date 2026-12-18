@@ -29,10 +29,10 @@
       "source": "upload",
       "src": "assets/lib-jimmer.png"
     },
-    "lib-l81-clem": {
+    "lib-clem-hardhat": {
       "kind": "image",
       "source": "upload",
-      "src": "assets/lib-l81-clem.png"
+      "src": "assets/lib-clem-hardhat.png"
     },
     "tools-grid": {
       "kind": "image",
@@ -61,7 +61,7 @@
       "start": 2.5,
       "end": 5.5,
       "template": "photo",
-      "asset": "lib-l81-clem",
+      "asset": "lib-clem-hardhat",
       "motion": "ken-burns-zoom",
       "copy": "MEET CLEM\nYOUR INFRASTRUCTURE CAPTAIN"
     },
