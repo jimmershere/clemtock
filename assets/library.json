@@ -310,23 +310,6 @@
       "h": 1536
     },
     {
-      "id": "local81-portw",
-      "file": "logos/local81-portw.png",
-      "thumb": ".thumbs/local81-portw.png",
-      "category": "logos",
-      "roles": [
-        "logo"
-      ],
-      "name": "Local 81 Emblem",
-      "tags": [
-        "local81",
-        "brand",
-        "badge"
-      ],
-      "w": 1446,
-      "h": 1087
-    },
-    {
       "id": "mh-bw-logo",
       "file": "logos/mh-bw-logo.png",
       "thumb": ".thumbs/mh-bw-logo.png",
@@ -359,18 +342,67 @@
       "h": 144
     },
     {
-      "id": "l81-clem",
-      "file": "mascots/l81-clem.png",
-      "thumb": ".thumbs/l81-clem.png",
+      "id": "shiftmule-slogan",
+      "file": "logos/shiftmule-slogan.png",
+      "thumb": ".thumbs/shiftmule-slogan.png",
+      "category": "logos",
+      "roles": [
+        "logo"
+      ],
+      "name": "ShiftMule Slogan",
+      "tags": [
+        "shiftmule",
+        "brand",
+        "slogan"
+      ],
+      "w": 1200,
+      "h": 360
+    },
+    {
+      "id": "shiftmule-tagline",
+      "file": "logos/shiftmule-tagline.png",
+      "thumb": ".thumbs/shiftmule-tagline.png",
+      "category": "logos",
+      "roles": [
+        "logo"
+      ],
+      "name": "ShiftMule Tagline",
+      "tags": [
+        "shiftmule",
+        "brand",
+        "tagline"
+      ],
+      "w": 2073,
+      "h": 217
+    },
+    {
+      "id": "shiftmule-wordmark",
+      "file": "logos/shiftmule-wordmark.png",
+      "thumb": ".thumbs/shiftmule-wordmark.png",
+      "category": "logos",
+      "roles": [
+        "logo"
+      ],
+      "name": "ShiftMule Wordmark",
+      "tags": [
+        "shiftmule",
+        "brand"
+      ],
+      "w": 1428,
+      "h": 264
+    },
+    {
+      "id": "clem-hardhat",
+      "file": "mascots/clem-hardhat.png",
+      "thumb": ".thumbs/clem-hardhat.png",
       "category": "mascots",
       "roles": [
         "hero",
         "character"
       ],
-      "name": "Clem \u2014 Local 81",
+      "name": "Clem \u2014 Hard Hat",
       "tags": [
         "clem",
-        "local81",
         "robot"
       ],
       "w": 686,
@@ -392,6 +424,24 @@
       ],
       "w": 402,
       "h": 466
+    },
+    {
+      "id": "shiftmule-grady",
+      "file": "mascots/shiftmule-grady.png",
+      "thumb": ".thumbs/shiftmule-grady.png",
+      "category": "mascots",
+      "roles": [
+        "hero",
+        "character"
+      ],
+      "name": "Grady \u2014 ShiftMule",
+      "tags": [
+        "shiftmule",
+        "grady",
+        "mule"
+      ],
+      "w": 978,
+      "h": 1244
     }
   ],
   "models": [
