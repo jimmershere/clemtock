@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "ShiftMule",
+    "tagline": "Check the plan. Run the job. Leave a record.",
+    "cta": "jimmershere.github.io/shiftmule"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "palette": {
+    "ink": "#141B29",
+    "cream": "#F4ECE0",
+    "text": "#F4ECE0",
+    "muted": "#B8AFA2",
+    "lime": "#F36306",
+    "orange": "#F36306",
+    "line": "#2B3A55",
+    "line2": "#3A4B6B"
+  },
+  "fonts": {
+    "display": "'Barlow Condensed', 'Arial Narrow', sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "assets": {
+    "ad-top": {
+      "kind": "image",
+      "source": "upload",
+      "src": "assets/shiftmule-ad-top.png"
+    }
+  },
+  "duration": 40,
+  "scenes": [
+    {
+      "id": "s0",
+      "start": 0,
+      "end": 3,
+      "template": "split",
+      "fadeIn": 0.15,
+      "assets": [
+        "ad-top"
+      ],
+      "copy": {
+        "kicker": "TUTORIAL",
+        "headline": "25 Linux servers.",
+        "sub": "One runbook. Plain SSH. Nothing installed on them."
+      }
+    },
+    {
+      "id": "s1",
+      "start": 3,
+      "end": 9,
+      "template": "terminal",
+      "copy": {
+        "kicker": "1 · CAN I REACH ALL 25?",
+        "headline": "shiftmule ping all --forks 8",
+        "sub": "✔ web01  reachable  sudo: yes\n✔ app01  reachable  sudo: yes\n✔ db01   reachable  sudo: yes\n25 reachable, 0 unreachable"
+      }
+    },
+    {
+      "id": "s2",
+      "start": 9,
+      "end": 15,
+      "template": "terminal",
+      "copy": {
+        "kicker": "2 · WHAT HAS DRIFTED? (READ-ONLY)",
+        "headline": "shiftmule run baseline.yml --assess",
+        "sub": "▲ web01  drift  drift=6\n▲ app01  drift  drift=6\n▲ db01   drift  drift=6\nASSESSMENT: hosts were read,\nnothing was changed."
+      }
+    },
+    {
+      "id": "s3",
+      "start": 15,
+      "end": 21,
+      "template": "terminal",
+      "copy": {
+        "kicker": "3 · ONE CANARY FIRST: --limit web01",
+        "headline": "shiftmule run baseline.yml --apply",
+        "sub": "✔ web01  changed  changed=6 failed=0\nRead it. Then widen the run."
+      }
+    },
+    {
+      "id": "s4",
+      "start": 21,
+      "end": 27,
+      "template": "terminal",
+      "copy": {
+        "kicker": "4 · THEN THE FLEET: --forks 8",
+        "headline": "shiftmule run baseline.yml --apply",
+        "sub": "✔ app01  changed  changed=6 failed=0\n✔ db05   changed  changed=6 failed=0\n25 servers: 15 seconds.\nRun it again: changed=0."
+      }
+    },
+    {
+      "id": "s5",
+      "start": 27,
+      "end": 34,
+      "template": "terminal",
+      "copy": {
+        "kicker": "5 · SOMEONE EDITS TWO SERVERS BY HAND",
+        "headline": "shiftmule run baseline.yml --assess",
+        "sub": "▲ web03  drift  drift=1\n▲ db02   drift  drift=1\n23 compliant, 2 drifted.\n--apply repairs those two only."
+      }
+    },
+    {
+      "id": "s6",
+      "start": 34,
+      "end": 40,
+      "template": "cta",
+      "fadeOut": 0.25,
+      "motion": {
+        "type": "stamp"
+      },
+      "params": {
+        "glow": "rgba(243,99,6,.20)"
+      },
+      "copy": {
+        "headline": "ShiftMule",
+        "sub": "READ THE 25-SERVER TUTORIAL",
+        "cta": "jimmershere.github.io/shiftmule"
+      }
+    }
+  ]
+}
